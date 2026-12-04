@@ -29,10 +29,20 @@ jobs:
           Get-ChildItem ffx -Recurse -Include ffmpeg.exe, ffprobe.exe | Copy-Item -Destination ffbin -Force
           Get-ChildItem ffbin
           if (!(Test-Path ffbin\ffmpeg.exe)) { Write-Error "FFmpeg download failed"; exit 1 }
+      - name: Download IBM Plex Sans Arabic (interface font)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force fonts | Out-Null
+          Set-Content fonts\readme.txt "UI fonts"
+          $base = "https://github.com/google/fonts/raw/main/ofl/ibmplexsansarabic"
+          foreach ($w in "Regular","Medium","SemiBold") {
+            try { Invoke-WebRequest "$base/IBMPlexSansArabic-$w.ttf" -OutFile "fonts\IBMPlexSansArabic-$w.ttf" } catch { Write-Host "font $w skipped" }
+          }
+          Get-ChildItem fonts
       - name: Build exe
         run: >
           pyinstaller --noconfirm --clean --windowed --name AudioExtractor
-          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "ffbin;ffmpeg"
+          --icon icon.ico --add-data "index.html;." --add-data "icon.ico;." --add-data "ffbin;ffmpeg" --add-data "fonts;fonts"
           --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import clr
           app.py
       - name: Self-test
