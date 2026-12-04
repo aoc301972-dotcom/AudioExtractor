@@ -4,104 +4,164 @@
 <meta charset="utf-8">
 <title>مستخرج الصوت</title>
 <style>
-:root{--acc:#7c3aed;--acc2:#f1ebfe;--acc3:#5b21b6;--bd:#e5e3ec;--tx:#1f1b2d;--mut:#6f6a80;--bg:#f7f6fb;--ok:#15803d;--err:#b91c1c}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic"),url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic Medium"),url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:local("IBM Plex Sans Arabic SemiBold"),url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");font-weight:600 800;font-display:swap}
+:root{--acc:#4a5d23;--acc2:#e7e9d8;--acc3:#3b4a1c;--gold:#b8862b;--gold2:#d4a84a;--gold3:#8a6417;--bd:#e2dccb;--tx:#23261d;--mut:#6b6450;--bg:#f6f3ea;--card:#fffdf8;--ok:#3b5217;--err:#a12a1f;--naskh:"Noto Naskh Arabic","Traditional Arabic",serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);background:var(--bg);font-size:14px;overflow:hidden}
+html,body{margin:0;height:100%;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);background:var(--bg);font-size:14px;overflow:hidden}
 button,select,input{font-family:inherit;font-size:14px;color:inherit}
+svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 #app{display:grid;grid-template-rows:60px 1fr auto;height:100vh}
-header{display:flex;align-items:center;gap:10px;padding:0 18px;background:#fff;border-bottom:1px solid var(--bd)}
-.logo{font-weight:800;font-size:18px;color:var(--acc);display:flex;align-items:center;gap:8px}
-.logo span{font-size:24px}
+header{display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--acc3);color:#f6f3ea}
+.logo{font-family:var(--naskh);font-weight:700;font-size:21px;display:flex;align-items:center;gap:9px}
+.logo svg.ic{width:28px;height:28px;stroke:var(--gold2);stroke-width:1.6}
+header .sub{color:#cfd4bb;font-size:13px}
 .grow{flex:1}
-.btn{border:1px solid var(--bd);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btn{border:1px solid #d6cfba;background:var(--card);border-radius:9px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;white-space:nowrap;min-height:36px}
 .btn:hover{border-color:var(--acc);color:var(--acc)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .btn.pri:hover{background:var(--acc3);color:#fff}
+.btn.gold{background:var(--gold2);border-color:var(--gold2);color:#23261d;font-weight:600}
+.btn.gold:hover{background:#e0b85c;color:#23261d}
+header .btn{background:rgba(246,243,234,.12);border-color:rgba(246,243,234,.25);color:#fff}
+header .btn:hover{background:rgba(246,243,234,.2);color:#fff;border-color:rgba(246,243,234,.4)}
+header .btn.gold{background:var(--gold2);border-color:var(--gold2);color:#23261d}
 .btn.big{padding:12px 26px;font-size:16px;border-radius:12px}
-.btn.sm{padding:4px 10px;font-size:12.5px}
+.btn.sm{padding:4px 10px;font-size:12.5px;min-height:30px}
+.btn.ico{padding:4px 7px}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.danger:hover{border-color:var(--err);color:var(--err)}
-main{display:grid;grid-template-columns:1fr 300px;overflow:hidden}
-.list{overflow:auto;padding:16px 18px}
-#drop{border:2.5px dashed #cfc6ea;border-radius:18px;background:#fff;padding:40px 20px;text-align:center;color:var(--mut);transition:.15s;cursor:pointer}
+.btn.on{background:var(--acc2);border-color:var(--acc);color:var(--acc3)}
+main{display:grid;grid-template-columns:1fr 330px;overflow:hidden}
+.list{overflow:auto;padding:18px 20px}
+#drop{border:2px dashed #cdbf98;border-radius:18px;background:var(--card);padding:46px 20px;text-align:center;color:var(--mut);transition:.15s;cursor:pointer}
 #drop.hover{border-color:var(--acc);background:var(--acc2);color:var(--acc3)}
-#drop .big{font-size:58px;margin-bottom:6px}
-#drop h2{margin:6px 0;color:var(--tx);font-size:20px}
-.item{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:8px;display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center}
-.item .ic{font-size:24px;text-align:center}
-.item .nm{font-weight:600;word-break:break-all;line-height:1.4}
-.item .meta{color:var(--mut);font-size:12px;margin-top:2px}
+#drop .big{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px;color:var(--gold)}
+#drop .big svg.ic{width:52px;height:52px;stroke-width:1.3}
+#drop .big .arr{width:28px;height:28px;color:var(--mut)}
+#drop h2{margin:6px 0;color:var(--tx);font-size:20px;font-family:var(--naskh)}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:9px}
+.item .row1{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center}
+.item .icb{width:40px;height:40px;border-radius:10px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.item.done .icb{background:#f3e6c4;color:var(--gold3)}
+.item.error .icb{background:#f6dcd8;color:var(--err)}
+.item .nm{font-weight:600;word-break:break-all;line-height:1.45}
+.item .meta{color:var(--mut);font-size:12px;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tagx{font-size:11.5px;padding:1px 8px;border-radius:20px;background:#f3e6c4;color:#6b4a12;display:inline-flex;gap:4px;align-items:center}
+.tagx svg.ic{width:13px;height:13px}
 .item .err{color:var(--err);font-size:12.5px;margin-top:3px}
-.bar{height:6px;background:#eeebf6;border-radius:5px;overflow:hidden;margin-top:6px}
+.bar{height:6px;background:#ece6d4;border-radius:5px;overflow:hidden;margin-top:7px}
 .bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
-.item.done .bar i{background:var(--ok)}
+.item.done .bar i{background:var(--gold)}
 .badge{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--bg);color:var(--mut);white-space:nowrap}
-.badge.ok{background:#dcfce7;color:var(--ok)}.badge.err{background:#fee2e2;color:var(--err)}.badge.run{background:var(--acc2);color:var(--acc3)}
+.badge.ok{background:#e4ecd2;color:var(--ok)}.badge.err{background:#f6dcd8;color:var(--err)}.badge.run{background:var(--acc2);color:var(--acc3)}
 .acts{display:flex;gap:5px;align-items:center}
-aside{background:#fff;border-right:1px solid var(--bd);padding:16px;overflow:auto}
-aside h3{font-size:13px;color:var(--mut);margin:16px 0 8px}
+.ed{margin-top:11px;padding-top:11px;border-top:1px dashed var(--bd);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ed .f{display:flex;flex-direction:column;gap:4px}
+.ed label{font-size:12px;color:var(--mut)}
+.ed .full{grid-column:1/-1}
+.ed .foot{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=number],select{border:1px solid #d6cfba;border-radius:8px;padding:7px 9px;background:#fff;outline:none;min-height:36px}
+input:focus,select:focus{border-color:var(--acc)}
+input.time{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+aside{background:var(--bg);border-right:1px solid var(--bd);padding:16px 18px;overflow:auto}
+aside h3{font-size:12.5px;color:var(--mut);margin:20px 0 8px;font-weight:600;display:flex;align-items:center;gap:6px}
+aside h3 svg.ic{width:15px;height:15px;color:var(--gold3)}
 aside h3:first-child{margin-top:0}
-.opt{display:flex;flex-direction:column;gap:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--bd);border-radius:20px;padding:6px 12px;cursor:pointer;background:#fff;font-size:13px}
+.chip{border:1px solid #d6cfba;border-radius:20px;padding:6px 12px;cursor:pointer;background:var(--card);font-size:13px;min-height:32px}
+.chip:hover{border-color:var(--acc)}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fmt .chip{font-weight:600;letter-spacing:.02em;min-width:58px;text-align:center}
+.hint{color:var(--mut);font-size:12px;margin-top:6px;line-height:1.7}
 .check{display:flex;gap:8px;align-items:flex-start;cursor:pointer;line-height:1.5;margin:6px 0}
 .check input{accent-color:var(--acc);width:17px;height:17px;margin-top:2px;flex:none}
 .check small{display:block;color:var(--mut)}
 .radio{display:flex;gap:8px;align-items:center;cursor:pointer;margin:6px 0}
 .radio input{accent-color:var(--acc);width:16px;height:16px}
-.path{font-size:12px;color:var(--mut);direction:ltr;text-align:left;word-break:break-all;background:var(--bg);border-radius:8px;padding:6px 8px;margin-top:4px}
-footer{background:#fff;border-top:1px solid var(--bd);padding:12px 18px;display:flex;gap:12px;align-items:center}
-#ovbar{flex:1;height:10px;background:#eeebf6;border-radius:6px;overflow:hidden}
-#ovbar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#a855f7);width:0;transition:width .3s}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#1f1b2d;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.path{font-size:12px;color:var(--mut);direction:ltr;text-align:left;word-break:break-all;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;margin-top:6px}
+.fld{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.fld label{font-size:12px;color:var(--mut)}
+.splitrow{display:flex;gap:8px;align-items:center}
+.splitrow select{flex:1}.splitrow input{width:80px}
+.coverbox{display:flex;gap:10px;align-items:center;margin-top:6px}
+.coverbox img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);background:#fff}
+footer{background:var(--card);border-top:1px solid var(--bd);padding:12px 18px;display:flex;gap:12px;align-items:center}
+#ovbar{flex:1;height:10px;background:#ece6d4;border-radius:6px;overflow:hidden}
+#ovbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#23261d;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .muted{color:var(--mut)}
-.summary{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.summary{background:var(--card);border:1px solid #d9c690;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.summary .icb{width:40px;height:40px;border-radius:10px;background:#f3e6c4;color:var(--gold3);display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="logo"><span>🎵</span>مستخرج الصوت</div>
-  <span class="muted">فصل الصوت عن الفيديو وحفظه بصيغة MP3</span>
+  <div class="logo"><i data-ic="note"></i>مستخرج الصوت</div>
+  <span class="sub">فصل الصوت عن الفيديو وحفظه بالصيغة التي تريد</span>
   <div class="grow"></div>
-  <button class="btn" id="bFiles">🎬 إضافة فيديوهات</button>
-  <button class="btn" id="bFolder">📁 إضافة مجلد</button>
+  <button class="btn gold" id="bFiles"><i data-ic="plus"></i>إضافة ملفات</button>
+  <button class="btn" id="bFolder"><i data-ic="folder"></i>إضافة مجلد</button>
 </header>
 <main>
   <div class="list" id="list"></div>
   <aside>
-    <h3>🎚️ جودة الصوت</h3>
-    <div class="chips" id="qual">
-      <span class="chip" data-q="96">96 — صغير</span>
-      <span class="chip" data-q="128">128 — محاضرات</span>
-      <span class="chip on" data-q="192">192 — موصى به</span>
-      <span class="chip" data-q="256">256</span>
-      <span class="chip" data-q="320">320 — أعلى جودة</span>
-      <span class="chip" data-q="vbr">متغيرة عالية</span>
+    <h3><i data-ic="note"></i>الصيغة</h3>
+    <div class="chips fmt" id="fmt">
+      <span class="chip" data-f="mp3">MP3</span><span class="chip" data-f="m4a">M4A</span><span class="chip" data-f="ogg">OGG</span>
+      <span class="chip" data-f="opus">OPUS</span><span class="chip" data-f="flac">FLAC</span><span class="chip" data-f="wav">WAV</span>
     </div>
-    <div class="muted" style="font-size:12px;margin-top:6px" id="qhint"></div>
-    <h3>📂 مكان الحفظ</h3>
-    <label class="radio"><input type="radio" name="out" value="same" checked> بجانب الفيديو الأصلي</label>
+    <div class="hint" id="fhint"></div>
+
+    <div id="qualBox">
+      <h3><i data-ic="sliders"></i>الجودة</h3>
+      <div class="chips" id="qual">
+        <span class="chip" data-q="96">96</span><span class="chip" data-q="128">128</span><span class="chip" data-q="192">192</span>
+        <span class="chip" data-q="256">256</span><span class="chip" data-q="320">320</span><span class="chip" data-q="vbr">متغيرة عالية</span>
+      </div>
+      <div class="hint" id="qhint"></div>
+    </div>
+
+    <h3><i data-ic="scissors"></i>تقسيم التسجيلات الطويلة</h3>
+    <div class="splitrow"><select id="spMode" aria-label="طريقة التقسيم"><option value="none">بدون تقسيم</option><option value="minutes">جزء كل … دقيقة</option><option value="parts">عدد أجزاء متساوية</option></select><input type="number" id="spVal" min="1" max="999" aria-label="القيمة"></div>
+    <div class="hint" id="sphint"></div>
+
+    <h3><i data-ic="tag"></i>بيانات المقطع</h3>
+    <div class="fld"><label for="mArtist">المحاضر / الفنان</label><input type="text" id="mArtist" placeholder="يُكتب في كل الملفات"></div>
+    <div class="fld"><label for="mAlbum">السلسلة / الألبوم</label><input type="text" id="mAlbum" placeholder="مثل: شرح متن الأخضري"></div>
+    <div class="hint">العنوان يؤخذ من اسم الملف، ويمكنك تغييره لكل ملف من زر «تعديل».</div>
+    <div class="fld" style="margin-top:12px"><label>صورة الغلاف</label>
+      <label class="radio"><input type="radio" name="cov" value="none"> بدون صورة</label>
+      <label class="radio"><input type="radio" name="cov" value="video"> لقطة من الفيديو نفسه</label>
+      <label class="radio"><input type="radio" name="cov" value="image"> صورة أختارها</label>
+      <div class="coverbox" id="covBox" style="display:none"><img id="covImg" alt="صورة الغلاف"><button class="btn sm" id="bCov">اختيار صورة…</button></div>
+      <div class="hint" id="covhint"></div>
+    </div>
+
+    <h3><i data-ic="folder"></i>مكان الحفظ</h3>
+    <label class="radio"><input type="radio" name="out" value="same"> بجانب الملف الأصلي</label>
     <label class="radio"><input type="radio" name="out" value="custom"> في مجلد أختاره</label>
     <div id="outBox" style="display:none"><button class="btn sm" id="bOut">اختيار المجلد…</button><div class="path" id="outPath">لم يُختر بعد</div></div>
-    <h3>⚙️ خيارات إضافية</h3>
+
+    <h3><i data-ic="gear"></i>خيارات إضافية</h3>
     <label class="check"><input type="checkbox" id="oMono"><span>صوت أحادي (Mono)<small>نصف الحجم تقريباً — مناسب للمحاضرات والدروس</small></span></label>
     <label class="check"><input type="checkbox" id="oNorm"><span>توحيد مستوى الصوت<small>يرفع الصوت المنخفض ويخفض المرتفع</small></span></label>
     <label class="check"><input type="checkbox" id="oSil"><span>حذف الصمت من البداية<small>يزيل الثواني الصامتة في أول المقطع</small></span></label>
-    <h3>⚡ السرعة</h3>
+    <h3><i data-ic="bolt"></i>السرعة</h3>
     <label class="radio" style="gap:10px">ملفات في نفس الوقت <select id="oPar"></select></label>
-    <p class="muted" style="font-size:12px;line-height:1.7;margin-top:18px">الملف الأصلي لا يتغير. إذا وُجد ملف MP3 بنفس الاسم يُحفظ الجديد باسم مرقّم بدل الكتابة فوقه.</p>
-    <p class="muted" style="font-size:11.5px" id="ver"></p>
+    <p class="hint" style="margin-top:18px">الملف الأصلي لا يتغير. إذا وُجد ملف بنفس الاسم يُحفظ الجديد باسم مرقّم بدل الكتابة فوقه.</p>
+    <p class="hint" id="ver"></p>
   </aside>
 </main>
 <footer>
-  <button class="btn pri big" id="bStart">▶ تحويل إلى MP3</button>
-  <button class="btn big danger" id="bStop" style="display:none">⏹ إيقاف</button>
+  <button class="btn pri big" id="bStart"><i data-ic="play"></i><span id="startTxt">تحويل</span></button>
+  <button class="btn big danger" id="bStop" style="display:none"><i data-ic="stop"></i>إيقاف</button>
   <div id="ovbar"><i></i></div>
   <span id="ovtxt" class="muted" style="min-width:150px"></span>
-  <button class="btn sm" id="bClear" title="إزالة الملفات المكتملة من القائمة">🧹 تنظيف</button>
+  <button class="btn sm" id="bClear" title="إزالة الملفات المكتملة من القائمة"><i data-ic="broom"></i>تنظيف</button>
 </footer>
 </div>
 <div id="toast"></div>
@@ -110,6 +170,19 @@ footer{background:#fff;border-top:1px solid var(--bd);padding:12px 18px;display:
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const AR = n => String(n ?? '').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ICONS = {
+  note: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  film: 'M4 4h16v16H4zM8 4v16M16 4v16M4 8h4M4 12h4M4 16h4M16 8h4M16 12h4M16 16h4',
+  plus: 'M12 5v14M5 12h14', folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6', scissors: 'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',
+  tag: 'M20 12l-8 8-8-8V4h8zM8 8h.01', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', play: 'M7 4l13 8-13 8z', stop: 'M6 6h12v12H6z', broom: 'M14 4l6 6M4 20l7-7M9 11l4 4-3 5-6-6z',
+  pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', x: 'M6 6l12 12M18 6L6 18', warn: 'M12 3l10 18H2zM12 10v4M12 17h.01',
+  check: 'M5 12l5 5 9-10', arrow: 'M19 12H5M11 6l-6 6 6 6', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ''}"/></svg>`;
+$$('i[data-ic]').forEach(i => { i.outerHTML = ic(i.dataset.ic); });
+
 let ready;
 if (window.pywebview && window.pywebview.api) ready = Promise.resolve();
 else if (window.chrome && window.chrome.webview) ready = new Promise(r => { window.addEventListener('pywebviewready', r); setTimeout(r, 8000); });
@@ -119,28 +192,56 @@ async function call(name, ...args) {
   let r;
   if (window.pywebview && window.pywebview.api) r = await window.pywebview.api[name](...args);
   else r = await (await fetch('/api/' + name, { method: 'POST', body: JSON.stringify(args) })).json();
-  if (r && typeof r === 'object' && r.__error) { toast('⚠️ ' + r.__error, 6000); throw new Error(r.__error); }
+  if (r && typeof r === 'object' && r.__error) { toast(r.__error, 6000); throw new Error(r.__error); }
   return r;
 }
 let toastT;
 function toast(m, ms = 2800) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 const fmtSize = b => b > 1e9 ? AR((b / 1e9).toFixed(2)) + ' جيجا' : b > 1e6 ? AR((b / 1e6).toFixed(1)) + ' ميجا' : AR(Math.max(1, Math.round(b / 1e3))) + ' كيلو';
-const fmtDur = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return AR((h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0')); };
+const fmtT = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const fmtDur = s => AR(fmtT(s));
 
 /* ---------- الإعدادات ---------- */
-let OPT = { quality: '192', out: 'same', outdir: '', mono: false, normalize: false, trim_silence: false, parallel: 2 };
-const QH = { '96': 'حجم صغير جداً، مناسب للكلام فقط', '128': 'جيد للمحاضرات والدروس — حوالي ١ ميجا لكل دقيقة', '192': 'جودة ممتازة للكلام والموسيقى — حوالي ١٫٤ ميجا لكل دقيقة', '256': 'جودة عالية جداً', '320': 'أعلى جودة لصيغة MP3 — حوالي ٢٫٤ ميجا لكل دقيقة', 'vbr': 'جودة عالية بحجم متغير يتكيف مع الصوت' };
+let OPT = { format: 'mp3', quality: '192', out: 'same', outdir: '', mono: false, normalize: false, trim_silence: false, parallel: 2, split_mode: 'none', split_value: 30, artist: '', album: '', cover: 'none', cover_path: '' };
+const FMT = {
+  mp3: { name: 'MP3', lossy: true, cover: true, hint: 'الأشهر، تعمل في كل الأجهزة والسيارات.' },
+  m4a: { name: 'M4A', lossy: true, cover: true, hint: 'جودة أعلى من MP3 بنفس الحجم، ممتازة لأجهزة آبل وأندرويد.' },
+  ogg: { name: 'OGG', lossy: true, cover: false, hint: 'صيغة مفتوحة بجودة جيدة، لا تعمل في بعض الأجهزة القديمة.' },
+  opus: { name: 'OPUS', lossy: true, cover: false, hint: 'أصغر حجم للكلام بجودة ممتازة — مثالية للمحاضرات على الهاتف.' },
+  flac: { name: 'FLAC', lossy: false, cover: true, hint: 'بلا أي فقد في الجودة، حجمها كبير. للأرشفة.' },
+  wav: { name: 'WAV', lossy: false, cover: false, hint: 'صوت خام بلا ضغط، الأكبر حجماً. للتحرير الصوتي.' }
+};
+const QH = { '96': 'حجم صغير جداً، مناسب للكلام فقط', '128': 'جيد للمحاضرات والدروس', '192': 'جودة ممتازة للكلام والموسيقى — موصى بها', '256': 'جودة عالية جداً', '320': 'أعلى جودة — حجم أكبر', 'vbr': 'جودة عالية بحجم يتكيف مع الصوت' };
 function applyOpt() {
+  const F = FMT[OPT.format] || FMT.mp3;
+  $$('#fmt .chip').forEach(c => c.classList.toggle('on', c.dataset.f === OPT.format));
+  $('#fhint').textContent = F.hint;
+  $('#qualBox').style.display = F.lossy ? '' : 'none';
   $$('#qual .chip').forEach(c => c.classList.toggle('on', c.dataset.q === String(OPT.quality)));
-  $('#qhint').textContent = QH[OPT.quality] || '';
+  $('#qhint').textContent = (QH[OPT.quality] || '') + (OPT.format === 'opus' && +OPT.quality > 256 ? ' (أقصى حد لـ OPUS هو ٢٥٦)' : '');
+  $('#spMode').value = OPT.split_mode; $('#spVal').value = OPT.split_value; $('#spVal').style.display = OPT.split_mode === 'none' ? 'none' : '';
+  $('#sphint').textContent = OPT.split_mode === 'minutes' ? `كل تسجيل يُقسم إلى أجزاء مدة كل منها ${AR(OPT.split_value)} دقيقة، وتُحفظ في مجلد باسم الملف.` : OPT.split_mode === 'parts' ? `كل تسجيل يُقسم إلى ${AR(OPT.split_value)} أجزاء متساوية، وتُحفظ في مجلد باسم الملف.` : 'مفيد للمحاضرات والدروس الطويلة.';
+  $('#mArtist').value = OPT.artist || ''; $('#mAlbum').value = OPT.album || '';
+  $$('input[name=cov]').forEach(r => r.checked = r.value === OPT.cover);
+  $('#covBox').style.display = OPT.cover === 'image' ? '' : 'none';
+  $('#covhint').textContent = OPT.cover !== 'none' && !F.cover ? `صيغة ${F.name} لا تحفظ صورة الغلاف؛ ستُحفظ البيانات النصية فقط.` : '';
   $$('input[name=out]').forEach(r => r.checked = r.value === OPT.out);
   $('#outBox').style.display = OPT.out === 'custom' ? '' : 'none';
   $('#outPath').textContent = OPT.outdir || 'لم يُختر بعد';
   $('#oMono').checked = !!OPT.mono; $('#oNorm').checked = !!OPT.normalize; $('#oSil').checked = !!OPT.trim_silence;
   $('#oPar').value = String(OPT.parallel);
+  render();
 }
 function saveOpt() { call('set_settings', OPT).catch(() => { }); applyOpt(); }
+async function showCover() { if (OPT.cover_path) { try { const d = await call('image_data', OPT.cover_path); if (d) $('#covImg').src = d; } catch (e) { } } else $('#covImg').removeAttribute('src'); }
+$('#fmt').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; OPT.format = c.dataset.f; saveOpt(); };
 $('#qual').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; OPT.quality = c.dataset.q; saveOpt(); };
+$('#spMode').onchange = () => { OPT.split_mode = $('#spMode').value; if (OPT.split_mode === 'parts' && OPT.split_value > 50) OPT.split_value = 2; if (OPT.split_mode === 'minutes' && OPT.split_value < 1) OPT.split_value = 30; saveOpt(); };
+$('#spVal').onchange = () => { OPT.split_value = Math.max(OPT.split_mode === 'parts' ? 2 : 1, +$('#spVal').value || 1); saveOpt(); };
+$('#mArtist').onchange = () => { OPT.artist = $('#mArtist').value.trim(); saveOpt(); };
+$('#mAlbum').onchange = () => { OPT.album = $('#mAlbum').value.trim(); saveOpt(); };
+$$('input[name=cov]').forEach(r => r.onchange = () => { OPT.cover = r.value; saveOpt(); if (OPT.cover === 'image' && !OPT.cover_path) $('#bCov').click(); });
+$('#bCov').onclick = async () => { const p = await call('pick_image'); if (p) { OPT.cover_path = p; saveOpt(); showCover(); } };
 $$('input[name=out]').forEach(r => r.onchange = () => { OPT.out = r.value; saveOpt(); if (OPT.out === 'custom' && !OPT.outdir) $('#bOut').click(); });
 $('#bOut').onclick = async () => { const p = await call('pick_folder'); if (p) { OPT.outdir = p; saveOpt(); } };
 $('#oMono').onchange = e => { OPT.mono = e.target.checked; saveOpt(); };
@@ -166,43 +267,81 @@ document.addEventListener('drop', e => { e.preventDefault(); const d = $('#drop'
 
 /* ---------- القائمة ---------- */
 let ST = { items: [], running: false, overall: 0 }, poll = null;
+const OPEN = new Set();   // الملفات المفتوح محررها
+function partsFor(it) {
+  const d = it.duration || 0; if (!d) return 1;
+  const span = (it.end ?? d) - (it.start ?? 0), v = +OPT.split_value || 0;
+  if (OPT.split_mode === 'minutes' && v > 0) { const L = v * 60; let n = Math.max(1, Math.floor(span / L) + (span % L > 0.5 ? 1 : 0)); if (n > 1 && span - (n - 1) * L < 15) n--; return n; }
+  if (OPT.split_mode === 'parts' && v >= 2) return Math.floor(v);
+  return 1;
+}
 function render() {
   const L = $('#list'), items = ST.items;
+  if (L.contains(document.activeElement) && document.activeElement.matches('input')) return;   // لا تقاطع الكتابة
   const done = items.filter(i => i.status === 'done');
   let h = '';
   if (!items.length) {
-    h = `<div id="drop"><div class="big">🎬 ➜ 🎵</div><h2>اسحب ملفات الفيديو أو مجلداً كاملاً إلى هنا</h2><p>أو اضغط لاختيار الملفات — MP4، MKV، AVI، MOV، WMV، WEBM، 3GP وغيرها</p></div>`;
+    h = `<div id="drop"><div class="big">${ic('film')}<span class="arr">${ic('arrow')}</span>${ic('note')}</div><h2>اسحب ملفات الفيديو أو مجلداً كاملاً إلى هنا</h2><p>أو اضغط لاختيار الملفات — MP4، MKV، AVI، MOV، WMV، WEBM، 3GP وغيرها</p></div>`;
   } else {
     if (done.length && !ST.running) {
-      const tot = done.reduce((a, i) => a + (i.out_size || 0), 0);
-      h += `<div class="summary"><span style="font-size:22px">✅</span><div class="grow"><b>اكتمل تحويل ${AR(done.length)} ملف</b><div class="muted" style="font-size:12px">الحجم الكلي للصوت: ${fmtSize(tot)}</div></div><button class="btn sm" data-folder="${esc(done[0].out)}">📂 فتح المجلد</button></div>`;
+      const tot = done.reduce((a, i) => a + (i.out_size || 0), 0), nfiles = done.reduce((a, i) => a + ((i.outs || []).length || 1), 0);
+      h += `<div class="summary"><span class="icb">${ic('check')}</span><div class="grow"><b>اكتمل تحويل ${AR(done.length)} ملف</b><div class="muted" style="font-size:12px">${nfiles > done.length ? AR(nfiles) + ' ملف صوتي • ' : ''}الحجم الكلي: ${fmtSize(tot)}</div></div><button class="btn sm" data-folder="${esc(done[0].out)}">${ic('folder')}فتح المجلد</button></div>`;
     }
+    const ext = (FMT[OPT.format] || FMT.mp3).name;
     h += items.map(it => {
-      const st = { probing: ['جارٍ الفحص…', ''], ready: ['جاهز', ''], queued: ['في الانتظار', ''], running: [AR(Math.round(it.progress * 100)) + '%', 'run'], done: ['✓ تم', 'ok'], error: ['خطأ', 'err'], canceled: ['أُوقف', ''] }[it.status] || [it.status, ''];
+      const st = { probing: ['جارٍ الفحص…', ''], ready: ['جاهز', ''], queued: ['في الانتظار', ''], running: [AR(Math.round(it.progress * 100)) + '٪', 'run'], done: ['تم', 'ok'], error: ['خطأ', 'err'], canceled: ['أُوقف', ''] }[it.status] || [it.status, ''];
       const pct = it.status === 'done' ? 100 : Math.round((it.progress || 0) * 100);
-      return `<div class="item ${it.status}"><div class="ic">${it.status === 'done' ? '🎵' : it.status === 'error' ? '⚠️' : '🎬'}</div>
-        <div><div class="nm">${esc(it.name)}</div><div class="meta">${it.duration ? 'المدة ' + fmtDur(it.duration) + ' • ' : ''}${fmtSize(it.size)}${it.out_size ? ' ← MP3 ' + fmtSize(it.out_size) : ''}${it.secs ? ' • خلال ' + AR(it.secs) + ' ث' : ''}</div>
+      const trimmed = it.start != null || it.end != null, n = it.status === 'done' ? (it.outs || []).length : partsFor(it);
+      const span = it.duration ? (it.end ?? it.duration) - (it.start ?? 0) : 0;
+      const busy = ['running', 'queued', 'probing'].includes(it.status);
+      const tags = [
+        it.title ? `<span class="tagx">${ic('tag')}${esc(it.title)}</span>` : '',
+        trimmed ? `<span class="tagx">${ic('scissors')}${fmtDur(it.start || 0)} ← ${fmtDur(it.end ?? it.duration)} (${fmtDur(span)})</span>` : '',
+        n > 1 ? `<span class="tagx">${ic('layers')}${AR(n)} أجزاء</span>` : ''
+      ].join('');
+      const ed = OPEN.has(it.id) && !busy ? `<div class="ed" data-ed="${it.id}">
+          <div class="f"><label>البداية (د:ث أو س:د:ث)</label><input type="text" class="time" data-k="start" value="${it.start != null ? fmtT(it.start) : ''}" placeholder="0:00"></div>
+          <div class="f"><label>النهاية — المدة الكاملة ${fmtDur(it.duration)}</label><input type="text" class="time" data-k="end" value="${it.end != null ? fmtT(it.end) : ''}" placeholder="${fmtT(it.duration)}"></div>
+          <div class="f full"><label>العنوان</label><input type="text" data-k="title" value="${esc(it.title)}" placeholder="${esc(it.name.replace(/\.[^.]+$/, ''))}"></div>
+          <div class="f"><label>المحاضر / الفنان</label><input type="text" data-k="artist" value="${esc(it.artist)}" placeholder="${esc(OPT.artist || 'من الإعدادات العامة')}"></div>
+          <div class="f"><label>السلسلة / الألبوم</label><input type="text" data-k="album" value="${esc(it.album)}" placeholder="${esc(OPT.album || 'من الإعدادات العامة')}"></div>
+          <div class="foot"><button class="btn pri sm" data-save="${it.id}">${ic('check')}حفظ</button><button class="btn sm" data-reset="${it.id}">إلغاء القص</button><button class="btn sm" data-close="${it.id}">إغلاق</button><span class="hint" style="margin:0">اترك البداية والنهاية فارغتين لاستخراج الصوت كاملاً.</span></div>
+        </div>` : '';
+      return `<div class="item ${it.status}"><div class="row1"><div class="icb">${ic(it.status === 'done' ? 'note' : it.status === 'error' ? 'warn' : 'film')}</div>
+        <div><div class="nm">${esc(it.name)}</div><div class="meta">${it.duration ? `<span>${ic('clock')} ${fmtDur(it.duration)}</span>` : ''}<span>${fmtSize(it.size)}${it.out_size ? ' ← ' + ext + ' ' + fmtSize(it.out_size) : ''}${it.secs ? ' • خلال ' + AR(it.secs) + ' ث' : ''}</span>${tags}</div>
         ${it.error ? `<div class="err">${esc(it.error)}</div>` : ''}${['running', 'queued', 'done'].includes(it.status) ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}</div>
-        <div class="acts"><span class="badge ${st[1]}">${st[0]}</span>${it.out ? `<button class="btn sm" data-play="${esc(it.out)}" title="تشغيل">▶</button><button class="btn sm" data-folder="${esc(it.out)}" title="فتح المجلد">📂</button>` : ''}${it.status !== 'running' ? `<button class="btn sm danger" data-rm="${it.id}" title="إزالة من القائمة">✕</button>` : ''}</div></div>`;
+        <div class="acts"><span class="badge ${st[1]}">${st[0]}</span>${!busy && it.status !== 'error' || (it.status === 'error' && it.duration) ? `<button class="btn sm ${OPEN.has(it.id) ? 'on' : ''}" data-edit="${it.id}" title="القص والبيانات">${ic('pen')}تعديل</button>` : ''}${it.out ? `<button class="btn sm ico" data-play="${esc(it.out)}" title="تشغيل" aria-label="تشغيل">${ic('play')}</button><button class="btn sm ico" data-folder="${esc(it.out)}" title="فتح المجلد" aria-label="فتح المجلد">${ic('folder')}</button>` : ''}${it.status !== 'running' ? `<button class="btn sm ico danger" data-rm="${it.id}" title="إزالة من القائمة" aria-label="إزالة من القائمة">${ic('x')}</button>` : ''}</div></div>${ed}</div>`;
     }).join('');
   }
   L.innerHTML = h;
   const ready = items.filter(i => ['ready', 'canceled', 'error'].includes(i.status) && i.error !== 'لا يحتوي الملف على صوت').length;
+  const fname = (FMT[OPT.format] || FMT.mp3).name;
   $('#bStart').disabled = ST.running || !ready;
-  $('#bStart').textContent = ready ? `▶ تحويل ${AR(ready)} ملف إلى MP3` : '▶ تحويل إلى MP3';
+  $('#startTxt').textContent = ready ? `تحويل ${AR(ready)} ملف إلى ${fname}` : `تحويل إلى ${fname}`;
   $('#bStop').style.display = ST.running ? '' : 'none';
   $('#bStart').style.display = ST.running ? 'none' : '';
   $('#ovbar i').style.width = (ST.overall * 100).toFixed(1) + '%';
   const run = items.filter(i => i.status === 'running' || i.status === 'queued').length;
-  $('#ovtxt').textContent = ST.running ? `${AR(Math.round(ST.overall * 100))}% • متبقٍ ${AR(run)} ملف` : (items.length ? `${AR(items.length)} ملف في القائمة` : '');
+  $('#ovtxt').textContent = ST.running ? `${AR(Math.round(ST.overall * 100))}٪ • متبقٍ ${AR(run)} ملف` : (items.length ? `${AR(items.length)} ملف في القائمة` : '');
 }
 $('#list').onclick = async e => {
-  const rm = e.target.closest('[data-rm]'), f = e.target.closest('[data-folder]'), pl = e.target.closest('[data-play]');
-  if (rm) { await call('remove', [rm.dataset.rm]); refresh(); return; }
+  const g = a => e.target.closest('[data-' + a + ']');
+  const rm = g('rm'), f = g('folder'), pl = g('play'), edt = g('edit'), sv = g('save'), rs = g('reset'), cl = g('close');
+  if (rm) { OPEN.delete(rm.dataset.rm); await call('remove', [rm.dataset.rm]); refresh(); return; }
   if (f) { call('show_in_folder', f.dataset.folder); return; }
   if (pl) { call('open_file', pl.dataset.play); return; }
+  if (edt) { const id = edt.dataset.edit; OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id); render(); return; }
+  if (cl) { OPEN.delete(cl.dataset.close); render(); return; }
+  if (sv || rs) {
+    const id = (sv || rs).dataset.save || (sv || rs).dataset.reset, box = $(`[data-ed="${id}"]`), fields = {};
+    if (sv) box.querySelectorAll('[data-k]').forEach(i => fields[i.dataset.k] = i.value.trim());
+    else { fields.start = ''; fields.end = ''; }
+    try { await call('update_item', id, fields); if (sv) { OPEN.delete(id); toast('حُفظ ✓'); } } catch (er) { return; }
+    document.activeElement && document.activeElement.blur(); refresh(); return;
+  }
   if (e.target.closest('#drop')) $('#bFiles').click();
 };
+$('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.ed input')) { const b = e.target.closest('.ed').querySelector('[data-save]'); b && b.click(); } });
 async function refresh() {
   clearTimeout(poll);
   try { ST = await call('status'); } catch (e) { return; }
@@ -211,7 +350,10 @@ async function refresh() {
 }
 $('#bStart').onclick = async () => {
   if (OPT.out === 'custom' && !OPT.outdir) { toast('اختر مجلد الحفظ أولاً'); return; }
-  const o = { quality: OPT.quality, mono: OPT.mono, normalize: OPT.normalize, trim_silence: OPT.trim_silence, parallel: OPT.parallel, outdir: OPT.out === 'custom' ? OPT.outdir : '' };
+  if (OPT.cover === 'image' && !OPT.cover_path) { toast('اختر صورة الغلاف أولاً'); return; }
+  const o = { format: OPT.format, quality: OPT.quality, mono: OPT.mono, normalize: OPT.normalize, trim_silence: OPT.trim_silence, parallel: OPT.parallel, outdir: OPT.out === 'custom' ? OPT.outdir : '',
+    split: { mode: OPT.split_mode, value: OPT.split_value }, artist: OPT.artist, album: OPT.album, cover: OPT.cover, cover_path: OPT.cover_path };
+  OPEN.clear();
   const ok = await call('start', o);
   if (ok) { toast('بدأ التحويل…'); refresh(); }
 };
@@ -220,13 +362,14 @@ $('#bClear').onclick = async () => { await call('clear_done'); refresh(); };
 
 (async () => {
   const i = await call('info');
-  $('#ver').textContent = `الإصدار ${AR(i.version)}` + (i.ffmpeg ? '' : ' — ⚠️ FFmpeg غير موجود');
+  $('#ver').textContent = `الإصدار ${AR(i.version)}` + (i.ffmpeg ? '' : ' — FFmpeg غير موجود');
   const maxp = Math.max(1, Math.min(8, Math.floor((i.cpu || 2) / 2)));
   $('#oPar').innerHTML = Array.from({ length: maxp }, (_, k) => `<option value="${k + 1}">${AR(k + 1)}</option>`).join('');
   OPT.parallel = Math.min(maxp, 2);
   const s = await call('get_settings'); Object.assign(OPT, s || {});
+  if (!FMT[OPT.format]) OPT.format = 'mp3';
   if (OPT.parallel > maxp) OPT.parallel = maxp;
-  applyOpt(); refresh();
+  applyOpt(); showCover(); refresh();
 })();
 window.AX = { call, addPaths, refresh, OPT };
 </script>

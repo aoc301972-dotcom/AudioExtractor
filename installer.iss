@@ -2,7 +2,7 @@
 [Setup]
 AppId={{3C8E1F4A-6B2D-4E9A-A7C5-1D3F8B6E2A94}
 AppName=مستخرج الصوت
-AppVersion=1.0.0
+AppVersion=1.1.0
 AppPublisher=AudioExtractor
 DefaultDirName={autopf}\AudioExtractor
 DefaultGroupName=مستخرج الصوت
